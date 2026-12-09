@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIDDHIANANTA GROUP — Corporate Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BRAND TOKENS — EXACT PALETTE FROM PROMPT
+   ============================================================ */
+:root{
+  --navy:#102A43;          /* 35% */
+  --gold:#D69345;          /* 15% */
+  --blush:#F7E5F0;         /* 10% */
+  --white:#FFFFFF;         /* 35% */
+  --slate:#667085;         /* 5%  */
+  --neutral:#E9EDF2;       /* supporting */
+  --font-en:'Montserrat',sans-serif;
+  --font-body:'Lato',sans-serif;
+  --font-hi:'Noto Sans Devanagari',sans-serif;
+  --shadow:0 18px 50px rgba(16,42,67,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+html{scroll-behavior:smooth;}
+body{
+  background:#E3E7EC;
+  font-family:var(--font-body);
+  color:var(--slate);
+  padding:34px 16px 90px;
+}
+
+/* ============================================================
+   PAGE SYSTEM (A4 portrait)
+   ============================================================ */
+.brochure{display:flex;flex-direction:column;align-items:center;gap:34px;}
+.page{
+  position:relative;
+  width:210mm;height:297mm;
+  background:var(--white);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  page-break-after:always;
+  display:flex;flex-direction:column;
+}
+.page.dark{background:var(--navy);color:var(--white);}
+.page.blush{background:var(--blush);}
+.page.neutral{background:var(--neutral);}
+
+.pad{
+  flex:1;
+  padding:12mm 13mm 10mm;
+  display:flex;flex-direction:column;
+  position:relative;z-index:2;
+}
+
+/* Footer strip */
+.footer-strip{
+  margin-top:auto;
+  padding:4mm 13mm 6mm;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:9pt;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--slate);opacity:.75;
+  border-top:1px solid rgba(16,42,67,.10);
+  position:relative;z-index:2;
+}
+.footer-strip .dotline{flex:1;height:1px;margin:0 12px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;}
+.footer-strip .pnum{font-family:var(--font-en);font-weight:700;color:var(--gold);font-size:10pt;}
+.dark .footer-strip{border-top-color:rgba(255,255,255,.14);color:rgba(255,255,255,.65);}
+.dark .footer-strip .pnum{color:var(--gold);}
+
+/* Header row */
+.page-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 0 5mm;margin-bottom:5mm;
+  border-bottom:1px solid rgba(16,42,67,.10);
+}
+.page-head .hi-tag{font-family:var(--font-hi);font-size:10.5pt;font-weight:700;color:var(--gold);letter-spacing:.02em;}
+.page-head .mini-brand{font-family:var(--font-en);font-size:8.5pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);opacity:.75;}
+.dark .page-head{border-bottom-color:rgba(255,255,255,.15);}
+.dark .page-head .mini-brand{color:#fff;opacity:.65;}
+.dark .page-head .hi-tag{color:var(--gold);}
+
+/* Headings */
+.h-hi{font-family:var(--font-hi);font-weight:700;color:var(--gold);font-size:15pt;line-height:1.25;margin-bottom:2mm;}
+.h-en{font-family:var(--font-en);font-weight:600;color:var(--navy);font-size:24pt;line-height:1.15;letter-spacing:-.01em;margin-bottom:4mm;}
+.dark .h-en{color:#fff;}
+.sub{font-size:11pt;line-height:1.6;color:var(--slate);max-width:155mm;}
+.dark .sub{color:rgba(255,255,255,.82);}
+
+/* Gold accent line */
+.archline{height:4px;width:70px;background:var(--gold);border-radius:4px;margin:0 0 5mm;}
+
+/* Jaali motif (subtle) */
+.jaali{
+  position:absolute;width:120px;height:120px;opacity:.09;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--gold) 1.4px, transparent 1.6px),
+    radial-gradient(circle at 50% 50%, var(--navy) 1.2px, transparent 1.4px);
+  background-size:20px 20px, 20px 20px;
+  background-position:0 0, 10px 10px;border-radius:50%;
+}
+.jaali.tl{top:-30px;left:-30px;}
+.jaali.br{bottom:-30px;right:-30px;}
+.jaali.tr{top:-30px;right:-30px;}
+.dark .jaali{opacity:.16;background-image:
+  radial-gradient(circle at 50% 50%, #fff 1.4px, transparent 1.6px),
+  radial-gradient(circle at 50% 50%, var(--gold) 1.2px, transparent 1.4px);}
+
+/* Topographic contour motif */
+.contour{
+  position:absolute;inset:0;pointer-events:none;opacity:.06;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 20% 80%, transparent 60%, var(--navy) 61%, transparent 62%),
+    radial-gradient(ellipse 50% 35% at 80% 20%, transparent 60%, var(--navy) 61%, transparent 62%);
+  background-size:100% 100%;
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:7mm;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:4.5mm;}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:8mm;align-items:center;}
+
+.card{
+  background:var(--white);
+  border:1px solid rgba(16,42,67,.10);
+  border-radius:10px;padding:6mm;position:relative;overflow:hidden;
+}
+.card.blush{background:var(--blush);border-color:transparent;}
+.card.navy{background:var(--navy);color:#fff;border-color:transparent;}
+.card.gold-top::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);}
+.card h4{font-family:var(--font-en);font-weight:600;color:var(--navy);font-size:12.5pt;margin-bottom:2mm;line-height:1.25;}
+.card.navy h4{color:#fff;}
+.card p{font-size:10pt;line-height:1.55;color:var(--slate);}
+.card.navy p{color:rgba(255,255,255,.85);}
+.card .tiny{font-size:9pt;color:var(--slate);margin-top:2mm;}
+
+.num-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--gold);color:#fff;
+  font-family:var(--font-en);font-weight:700;font-size:12pt;
+  margin-bottom:3mm;box-shadow:0 6px 16px rgba(214,147,69,.35);
+}
+.icon-badge{
+  width:46px;height:46px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(16,42,67,.06);margin-bottom:3mm;
+  border:1px solid rgba(16,42,67,.10);
+}
+.icon-badge svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.6;}
+.card.navy .icon-badge{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);}
+.card.navy .icon-badge svg{stroke:var(--gold);}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4mm;}
+.pill{
+  font-family:var(--font-en);font-size:8.5pt;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--navy);
+  background:rgba(16,42,67,.06);border:1px solid rgba(16,42,67,.12);
+  padding:6px 12px;border-radius:99px;
+}
+.dark .pill,.card.navy .pill{color:#fff;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);}
+
+/* Placeholder frames */
+.ph{
+  border:1.5px dashed rgba(16,42,67,.32);border-radius:8px;
+  background:repeating-linear-gradient(45deg, rgba(16,42,67,.03) 0 8px, transparent 8px 16px);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:var(--slate);font-size:8.8pt;letter-spacing:.04em;
+  text-transform:uppercase;font-family:var(--font-en);font-weight:600;padding:6mm;
+}
+.ph.dark{border-color:rgba(255,255,255,.38);color:rgba(255,255,255,.75);
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 8px, transparent 8px 16px);}
+.ph.img{min-height:44mm;}
+.ph.img.tall{min-height:64mm;}
+.ph.img.xl{min-height:92mm;}
+.ph.map{min-height:40mm;}
+.ph.screen{min-height:50mm;}
+
+/* Hero */
+.hero{position:relative;border-radius:12px;overflow:hidden;background:var(--navy);}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(16,42,67,.15) 0%, rgba(16,42,67,.85) 80%);}
+.hero .ph{position:absolute;inset:0;border:none;border-radius:0;color:rgba(255,255,255,.6);
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 10px, transparent 10px 20px);}
+
+/* Logo lockup */
+.logo-lockup{display:flex;align-items:center;gap:10px;}
+.logo-lockup img{height:56px;width:auto;display:block;}
+.logo-lockup.sm img{height:38px;}
+
+/* CTA */
+.cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--gold);color:#fff;
+  font-family:var(--font-en);font-weight:700;font-size:10.5pt;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:12px 22px;border-radius:8px;
+  box-shadow:0 12px 26px rgba(214,147,69,.32);
+  text-decoration:none;border:none;cursor:pointer;
+}
+.cta.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;}
+.cta.navy{background:var(--navy);box-shadow:0 12px 26px rgba(16,42,67,.25);}
+
+/* Platform icon grid */
+.plat-wrap{position:relative;margin-top:6mm;flex:1;display:flex;align-items:center;justify-content:center;min-height:120mm;}
+.plat-core{
+  width:90mm;height:90mm;border-radius:20px;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 20px 50px rgba(16,42,67,.3);
+  position:relative;
+}
+.plat-core .ph{border:none;background:transparent;color:rgba(255,255,255,.7);min-height:0;width:100%;height:100%;}
+.plat-item{
+  position:absolute;width:26mm;
+  background:#fff;border:1px solid rgba(16,42,67,.10);border-radius:12px;
+  padding:3mm 2mm;text-align:center;
+  box-shadow:0 8px 22px rgba(16,42,67,.10);
+}
+.plat-item .ic{
+  width:34px;height:34px;margin:0 auto 1.5mm;
+  border-radius:9px;background:var(--blush);
+  display:flex;align-items:center;justify-content:center;
+}
+.plat-item .ic svg{width:18px;height:18px;stroke:var(--navy);fill:none;stroke-width:1.7;}
+.plat-item .nm{font-family:var(--font-en);font-size:8pt;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;}
+
+/* Screenshot mockup frame */
+.screenshot{
+  border-radius:12px;overflow:hidden;
+  border:1px solid rgba(16,42,67,.14);
+  background:#fff;
+  box-shadow:0 10px 28px rgba(16,42,67,.08);
+}
+.screenshot .bar{
+  height:8mm;background:var(--neutral);
+  display:flex;align-items:center;gap:1.5mm;padding:0 3mm;
+  border-bottom:1px solid rgba(16,42,67,.08);
+}
+.screenshot .bar span{width:6px;height:6px;border-radius:50%;background:rgba(16,42,67,.22);}
+.screenshot .bar span:nth-child(1){background:#D69345;}
+.screenshot .bar span:nth-child(2){background:#667085;}
+.screenshot .bar span:nth-child(3){background:#102A43;}
+.screenshot .body{min-height:52mm;display:flex;align-items:center;justify-content:center;padding:4mm;
+  background:repeating-linear-gradient(45deg, rgba(16,42,67,.03) 0 8px, transparent 8px 16px);
+  color:var(--slate);font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;
+  font-family:var(--font-en);font-weight:600;text-align:center;}
+
+/* Founder */
+.founder{display:flex;flex-direction:column;background:var(--white);
+  border:1px solid rgba(16,42,67,.10);border-radius:12px;overflow:hidden;}
+.founder .portrait{
+  height:72mm;
+  background:repeating-linear-gradient(45deg, rgba(16,42,67,.04) 0 10px, transparent 10px 20px);
+  border-bottom:1px solid rgba(16,42,67,.08);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--slate);font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;
+  font-family:var(--font-en);font-weight:600;text-align:center;padding:6mm;
+}
+.founder .body{padding:5mm;}
+.founder h4{font-family:var(--font-en);font-size:13pt;color:var(--navy);font-weight:600;}
+.founder .role{font-size:9pt;color:var(--gold);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:1mm 0 3mm;}
+.founder p{font-size:9.5pt;line-height:1.55;}
+.founder .quote{margin-top:3mm;padding:3mm 4mm;border-left:3px solid var(--gold);
+  background:var(--blush);border-radius:0 8px 8px 0;font-style:italic;font-size:9.5pt;color:var(--navy);}
+
+/* Team cards */
+.team-card{background:var(--white);border:1px solid rgba(16,42,67,.10);border-radius:12px;overflow:hidden;}
+.team-card .ph{min-height:40mm;border:none;border-radius:0;border-bottom:1px solid rgba(16,42,67,.08);}
+.team-card .tb{padding:4mm;}
+.team-card h6{font-family:var(--font-en);font-size:10pt;color:var(--navy);font-weight:600;}
+.team-card small{font-size:8pt;color:var(--slate);}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8mm;margin-top:6mm;}
+.contact-item{display:flex;gap:4mm;align-items:flex-start;padding:3.5mm 0;border-bottom:1px solid rgba(255,255,255,.12);}
+.contact-item .ic{width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  background:rgba(214,147,69,.18);border:1px solid rgba(214,147,69,.40);
+  display:flex;align-items:center;justify-content:center;}
+.contact-item .ic svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.7;}
+.contact-item .k{font-size:8pt;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.6);font-family:var(--font-en);font-weight:600;}
+.contact-item .v{font-size:11pt;color:#fff;font-weight:600;margin-top:1mm;font-family:var(--font-en);}
+
+/* QR */
+.qr-row{display:grid;grid-template-columns:repeat(2,1fr);gap:4mm;}
+.qr{aspect-ratio:1/1;border-radius:8px;border:1.5px dashed rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2mm;
+  text-align:center;padding:4mm;color:rgba(255,255,255,.75);font-size:7.5pt;
+  text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-en);font-weight:600;}
+.qr svg{width:26px;height:26px;stroke:rgba(255,255,255,.7);fill:none;stroke-width:1.5;}
+
+/* Disclaimer */
+.disclaimer{font-size:7.6pt;line-height:1.55;color:rgba(255,255,255,.6);
+  border-top:1px solid rgba(255,255,255,.12);padding-top:4mm;margin-top:auto;}
+
+/* India map dots */
+.india-map{position:relative;border-radius:12px;background:var(--navy);overflow:hidden;min-height:120mm;}
+.india-map .ph{position:absolute;inset:0;border:none;border-radius:0;color:rgba(255,255,255,.5);
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 10px, transparent 10px 20px);}
+.city-pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1.5mm;color:#fff;font-family:var(--font-en);font-size:8pt;font-weight:600;}
+.city-pin .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(214,147,69,.25);}
+.city-pin.main .dot{width:16px;height:16px;box-shadow:0 0 0 8px rgba(214,147,69,.3);}
+
+/* Event gallery */
+.event-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4mm;}
+
+/* Page nav */
+.pagenav{position:fixed;right:14px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:5px;z-index:999;max-height:80vh;overflow:auto;padding:6px 2px;}
+.pagenav a{width:8px;height:8px;border-radius:50%;background:rgba(16,42,67,.22);transition:.2s;display:block;flex:0 0 auto;}
+.pagenav a:hover{background:var(--gold);transform:scale(1.4);}
+
+/* Print */
+@media print{
+  body{background:#fff;padding:0;}
+  .pagenav{display:none;}
+  .brochure{gap:0;}
+  .page{box-shadow:none;}
+  @page{size:A4 portrait;margin:0;}
+}
+@media (max-width:900px){
+  .page{width:100%;height:auto;min-height:auto;}
+  .pad{padding:22px 18px;}
+  .grid-3,.grid-4{grid-template-columns:1fr 1fr;}
+  .grid-2,.split,.contact-grid,.event-grid{grid-template-columns:1fr;}
+  .pagenav{display:none;}
+  .plat-wrap{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- Quick nav -->
+<nav class="pagenav" aria-label="Page navigation">
+  <a href="#p1"></a><a href="#p2"></a><a href="#p3"></a><a href="#p4"></a>
+  <a href="#p5"></a><a href="#p6"></a><a href="#p7"></a><a href="#p8"></a>
+  <a href="#p9"></a><a href="#p10"></a><a href="#p11"></a><a href="#p12"></a>
+  <a href="#p13"></a><a href="#p14"></a><a href="#p15"></a><a href="#p16"></a>
+  <a href="#p17"></a><a href="#p18"></a><a href="#p19"></a><a href="#p20"></a>
+</nav>
+
+<main class="brochure">
+
+<!-- ============ PAGE 01 — COVER ============ -->
+<section class="page dark" id="p1">
+  <div class="jaali tr"></div>
+  <div class="contour"></div>
+  <div class="pad" style="padding:14mm 14mm 10mm;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div class="logo-lockup">
+        <img src="logo.png" alt="Siddhiananta Group logo"
+          onerror="this.style.display='none';this.parentNode.innerHTML='<div style=&quot;font-family:Montserrat;font-weight:700;color:#fff;font-size:18pt;letter-spacing:.05em&quot;>SIDDHI<span style=&quot;color:#D69345&quot;>A</span>NANTA<span style=&quot;display:block;font-size:8pt;letter-spacing:.35em;color:#D69345&quot;>GROUP</span></div>';">
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:var(--font-en);font-size:8pt;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);">RERA</div>
+        <div style="font-family:var(--font-en);font-size:9pt;font-weight:600;color:#fff;">RAJ/A/2025/13871</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16mm;">
+      <div class="archline" style="width:80px;"></div>
+      <h1 style="font-family:var(--font-en);font-weight:700;color:#fff;font-size:34pt;line-height:1.05;letter-spacing:-.01em;">
+        SIDDHIANANTA<br><span style="color:var(--gold);">GROUP</span>
+      </h1>
+      <p style="font-family:var(--font-en);font-weight:600;font-size:10.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:5mm;">
+        Building Trust. Creating Opportunities. Securing Futures.
+      </p>
+      <p style="font-size:12pt;color:rgba(255,255,255,.85);margin-top:4mm;max-width:140mm;line-height:1.6;">
+        Your Trusted Partner in Real Estate Opportunities.
+      </p>
+    </div>
+
+    <div class="hero" style="margin-top:12mm;flex:1;min-height:95mm;">
+      <div class="ph">[ AERIAL LAND / REAL ESTATE HERO PHOTO ]<br><span style="font-size:7.5pt;opacity:.7;">Real photograph only — not stock</span></div>
+      <div class="overlay"></div>
+      <div style="position:absolute;left:7mm;right:7mm;bottom:7mm;z-index:3;">
+        <div class="pill-row">
+          <span class="pill">Residential</span>
+          <span class="pill">Commercial</span>
+          <span class="pill">Industrial Plots</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8mm;">
+      <div style="font-size:9.5pt;color:rgba(255,255,255,.7);">
+        <div>[WEBSITE TO BE ADDED]</div>
+      </div>
+      <div style="text-align:right;font-family:var(--font-en);font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);">
+        Jaipur · Rajasthan · India
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 02 — BRAND OVERVIEW ============ -->
+<section class="page" id="p2">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">हमारी पहचान</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">The Story Behind<br>Siddhiananta Group.</h2>
+
+    <p class="sub">Siddhiananta Group is a real estate organisation based in Jaipur, Rajasthan, working with families, investors and business owners across India.</p>
+    <p class="sub" style="margin-top:3mm;">Our approach is simple: communicate clearly, guide professionally and build relationships that last beyond a single transaction.</p>
+
+    <div class="grid-2" style="margin-top:7mm;">
+      <div class="card gold-top">
+        <h4>Our Vision</h4>
+        <p>To establish Siddhiananta Group as a recognised and trusted name in the real estate sector through responsible business practices, professional excellence and lasting customer relationships.</p>
+      </div>
+      <div class="card gold-top">
+        <h4>Our Mission</h4>
+        <p>To connect customers with suitable real estate opportunities through transparent communication, professional guidance and a customer-first approach.</p>
+      </div>
+    </div>
+
+    <div class="card blush" style="margin-top:5mm;">
+      <h4>Core Values</h4>
+      <div class="pill-row">
+        <span class="pill">Trust</span><span class="pill">Transparency</span>
+        <span class="pill">Professionalism</span><span class="pill">Commitment</span>
+        <span class="pill">Customer Relationships</span><span class="pill">Growth</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:5mm;">
+      <h4>Company Location</h4>
+      <p>Jaipur, Rajasthan, India — [OFFICE ADDRESS TO BE ADDED]</p>
+    </div>
+
+    <div class="footer-strip"><span>Brand Overview</span><span class="dotline"></span><span class="pnum">02</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 03 — FOUNDERS ============ -->
+<section class="page" id="p3">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">हमारे संस्थापक</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">The Visionaries Behind Our Journey.</h2>
+
+    <div class="grid-2" style="margin-top:6mm;">
+      <article class="founder">
+        <div class="portrait">[ FOUNDER 01 PORTRAIT ]</div>
+        <div class="body">
+          <h4>[Founder 1 Name]</h4>
+          <div class="role">[Designation]</div>
+          <p><strong style="color:var(--navy);">Biography:</strong> [TO BE ADDED]</p>
+          <p style="margin-top:2mm;"><strong style="color:var(--navy);">Experience:</strong> [TO BE ADDED]</p>
+          <div class="quote">“[Founder 1 Quote — to be supplied]”</div>
+        </div>
+      </article>
+      <article class="founder">
+        <div class="portrait">[ FOUNDER 02 PORTRAIT ]</div>
+        <div class="body">
+          <h4>[Founder 2 Name]</h4>
+          <div class="role">[Designation]</div>
+          <p><strong style="color:var(--navy);">Biography:</strong> [TO BE ADDED]</p>
+          <p style="margin-top:2mm;"><strong style="color:var(--navy);">Experience:</strong> [TO BE ADDED]</p>
+          <div class="quote">“[Founder 2 Quote — to be supplied]”</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="ph img" style="margin-top:6mm;min-height:36mm;">[ JOINT FOUNDERS PHOTOGRAPH ]</div>
+
+    <div class="footer-strip"><span>Founders</span><span class="dotline"></span><span class="pnum">03</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 04 — BRAND AMBASSADOR ============ -->
+<section class="page" id="p4">
+  <div class="pad" style="padding:0;">
+    <div style="display:grid;grid-template-columns:1.15fr .85fr;height:100%;">
+      <div class="ph" style="border-radius:0;border:none;min-height:100%;background:repeating-linear-gradient(45deg, rgba(16,42,67,.04) 0 10px, transparent 10px 20px);color:var(--slate);">
+        [ FULL-HEIGHT AMBASSADOR PORTRAIT ]
+      </div>
+      <div style="background:var(--navy);color:#fff;padding:14mm 10mm;display:flex;flex-direction:column;justify-content:center;">
+        <div class="hi-tag" style="color:var(--gold);font-family:var(--font-hi);font-size:11pt;font-weight:700;">हमारे ब्रांड एम्बेसडर</div>
+        <div class="archline" style="margin:4mm 0;width:50px;"></div>
+        <h2 class="h-en" style="font-size:20pt;color:#fff;">A Face That Represents Our Brand.</h2>
+        <p style="color:rgba(255,255,255,.85);font-size:10.5pt;line-height:1.6;margin-top:3mm;">
+          [Ambassador Name]<br>
+          <span style="color:var(--gold);font-weight:600;">[Designation / Profession]</span>
+        </p>
+        <p style="color:rgba(255,255,255,.82);font-size:10pt;line-height:1.6;margin-top:4mm;">
+          [Professional introduction to be added. Brand association and approved campaign message to be included once confirmed.]
+        </p>
+        <div style="margin-top:6mm;padding:4mm;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);border-radius:0 8px 8px 0;">
+          <p style="font-style:italic;font-size:10pt;color:#fff;">“[Short brand message from ambassador]”</p>
+        </div>
+        <div style="margin-top:6mm;font-size:8pt;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);">
+          Approved campaign photograph placeholder
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 05 — WHAT WE DEAL IN ============ -->
+<section class="page" id="p5">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">हमारी सेवाएँ</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Real Estate Opportunities.<br>Different Possibilities.</h2>
+
+    <div class="grid-3" style="margin-top:6mm;">
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:44mm;">[ RESIDENTIAL PHOTO ]</div>
+        <div style="padding:5mm;">
+          <div class="num-badge">01</div>
+          <h4>Residential</h4>
+          <p>Property opportunities for residential requirements and family aspirations.</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:44mm;">[ COMMERCIAL PHOTO ]</div>
+        <div style="padding:5mm;">
+          <div class="num-badge">02</div>
+          <h4>Commercial</h4>
+          <p>Property opportunities for commercial development and business requirements.</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:44mm;">[ INDUSTRIAL PLOT PHOTO ]</div>
+        <div style="padding:5mm;">
+          <div class="num-badge">03</div>
+          <h4>Industrial Plots</h4>
+          <p>Property opportunities for industrial activities, manufacturing and business expansion.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="card blush" style="margin-top:8mm;">
+      <p style="font-size:10pt;color:var(--navy);line-height:1.6;">
+        Every category requires a different approach. Our team aims to help customers understand the relevant property information before making a decision.
+      </p>
+    </div>
+
+    <div class="footer-strip"><span>Our Services</span><span class="dotline"></span><span class="pnum">05</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 06 — DIGITAL TOUCH POINTS ============ -->
+<section class="page blush" id="p6">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">डिजिटल दुनिया में हमारी पहचान</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Connecting With You<br>Across Digital Platforms.</h2>
+    <p class="sub">Find us wherever you spend your time — and follow our journey online.</p>
+
+    <div class="plat-wrap">
+      <div class="plat-core">
+        <div class="ph dark" style="border-radius:20px;">[ COMPANY / SMARTPHONE VISUAL ]</div>
+      </div>
+
+      <div class="plat-item" style="top:0;left:0;">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+        <div class="nm">Website</div>
+      </div>
+      <div class="plat-item" style="top:0;right:0;">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
+        <div class="nm">Instagram</div>
+      </div>
+      <div class="plat-item" style="top:22%;left:-8mm;">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        <div class="nm">Facebook</div>
+      </div>
+      <div class="plat-item" style="top:22%;right:-8mm;">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div class="nm">Google</div>
+      </div>
+      <div class="plat-item" style="bottom:14%;left:-4mm;">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4"/></svg></div>
+        <div class="nm">LinkedIn</div>
+      </div>
+      <div class="plat-item" style="bottom:14%;right:-4mm;">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 8.6a3 3 0 0 0-2.1-2.1C18 6 12 6 12 6s-6 0-7.9.5A3 3 0 0 0 2 8.6 31 31 0 0 0 1.5 12 31 31 0 0 0 2 15.4a3 3 0 0 0 2.1 2.1C6 18 12 18 12 18s6 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.5 12 31 31 0 0 0 22 8.6z"/><path d="M10 15l5-3-5-3z"/></svg></div>
+        <div class="nm">YouTube</div>
+      </div>
+      <div class="plat-item" style="bottom:-6mm;left:50%;transform:translateX(-50%);">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.6L3 21l1.9-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <div class="nm">WhatsApp</div>
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Digital Presence</span><span class="dotline"></span><span class="pnum">06</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 07 — WEBSITE ============ -->
+<section class="page" id="p7">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">हमारी वेबसाइट</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Our Official Website.</h2>
+    <p class="sub">Explore our projects, services and company information online.</p>
+
+    <div class="screenshot" style="margin-top:6mm;">
+      <div class="bar"><span></span><span></span><span></span></div>
+      <div class="body">[ INSERT ACTUAL WEBSITE HOMEPAGE SCREENSHOT ]</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:5mm;">
+      <div class="screenshot">
+        <div class="bar"><span></span><span></span><span></span></div>
+        <div class="body" style="min-height:38mm;">[ PROJECTS SECTION SCREENSHOT ]</div>
+      </div>
+      <div class="screenshot">
+        <div class="bar"><span></span><span></span><span></span></div>
+        <div class="body" style="min-height:38mm;">[ MOBILE WEBSITE SCREENSHOT ]</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7mm;gap:6mm;">
+      <div>
+        <div style="font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-family:var(--font-en);font-weight:600;">Website</div>
+        <div style="font-family:var(--font-en);font-weight:700;font-size:15pt;color:var(--navy);">[WEBSITE URL TO BE ADDED]</div>
+        <a class="cta navy" href="#" style="margin-top:4mm;">Explore Our Website</a>
+      </div>
+      <div class="qr" style="width:32mm;border-color:rgba(16,42,67,.35);color:var(--navy);background:var(--neutral);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--navy);"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg>
+        Website QR
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Website</span><span class="dotline"></span><span class="pnum">07</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 08 — INSTAGRAM ============ -->
+<section class="page" id="p8">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">इंस्टाग्राम</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Follow Our Journey<br>on Instagram.</h2>
+
+    <div class="grid-2" style="margin-top:6mm;">
+      <div class="screenshot">
+        <div class="bar"><span></span><span></span><span></span></div>
+        <div class="body" style="min-height:70mm;">[ INSERT INSTAGRAM PROFILE SCREENSHOT ]</div>
+      </div>
+      <div class="grid-2" style="gap:3mm;">
+        <div class="screenshot"><div class="body" style="min-height:33mm;">[ POST 1 ]</div></div>
+        <div class="screenshot"><div class="body" style="min-height:33mm;">[ POST 2 ]</div></div>
+        <div class="screenshot"><div class="body" style="min-height:33mm;">[ POST 3 ]</div></div>
+        <div class="screenshot"><div class="body" style="min-height:33mm;">[ POST 4 ]</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7mm;gap:6mm;">
+      <div>
+        <div style="font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-family:var(--font-en);font-weight:600;">Instagram</div>
+        <div style="font-family:var(--font-en);font-weight:700;font-size:15pt;color:var(--navy);">[@HANDLE TO BE ADDED]</div>
+        <a class="cta navy" href="#" style="margin-top:4mm;">Follow Us on Instagram</a>
+      </div>
+      <div class="qr" style="width:32mm;border-color:rgba(16,42,67,.35);color:var(--navy);background:var(--neutral);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--navy);"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Instagram QR
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Instagram</span><span class="dotline"></span><span class="pnum">08</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 09 — FACEBOOK ============ -->
+<section class="page blush" id="p9">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">फेसबुक</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Connect With Us on Facebook.</h2>
+
+    <div class="screenshot" style="margin-top:6mm;">
+      <div class="bar"><span></span><span></span><span></span></div>
+      <div class="body" style="min-height:60mm;">[ INSERT FACEBOOK PAGE SCREENSHOT ]</div>
+    </div>
+    <div class="grid-2" style="margin-top:4mm;">
+      <div class="screenshot"><div class="body" style="min-height:40mm;">[ COVER IMAGE SCREENSHOT ]</div></div>
+      <div class="screenshot"><div class="body" style="min-height:40mm;">[ RECENT POST SCREENSHOT ]</div></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7mm;gap:6mm;">
+      <div>
+        <div style="font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-family:var(--font-en);font-weight:600;">Facebook</div>
+        <div style="font-family:var(--font-en);font-weight:700;font-size:15pt;color:var(--navy);">[/PAGE TO BE ADDED]</div>
+        <a class="cta navy" href="#" style="margin-top:4mm;">Visit Our Facebook Page</a>
+      </div>
+      <div class="qr" style="width:32mm;border-color:rgba(16,42,67,.35);color:var(--navy);background:var(--white);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--navy);"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook QR
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Facebook</span><span class="dotline"></span><span class="pnum">09</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 10 — GOOGLE BUSINESS ============ -->
+<section class="page" id="p10">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">गूगल बिज़नेस</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Find Us on Google.</h2>
+
+    <div class="grid-2" style="margin-top:6mm;">
+      <div class="screenshot"><div class="bar"><span></span><span></span><span></span></div><div class="body" style="min-height:60mm;">[ GOOGLE BUSINESS PROFILE SCREENSHOT ]</div></div>
+      <div class="screenshot"><div class="bar"><span></span><span></span><span></span></div><div class="body" style="min-height:60mm;">[ GOOGLE MAPS LOCATION SCREENSHOT ]</div></div>
+    </div>
+
+    <div class="card" style="margin-top:6mm;">
+      <h4>Business Information</h4>
+      <p><strong style="color:var(--navy);">Address:</strong> [OFFICE ADDRESS TO BE ADDED]</p>
+      <p style="margin-top:2mm;"><strong style="color:var(--navy);">Phone:</strong> [TO BE ADDED]</p>
+      <p style="margin-top:2mm;"><strong style="color:var(--navy);">Hours:</strong> [TO BE ADDED]</p>
+      <p style="margin-top:2mm;"><strong style="color:var(--navy);">Verified Reviews:</strong> [TO BE ADDED]</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6mm;gap:6mm;">
+      <a class="cta navy" href="#">Find Our Office on Google Maps</a>
+      <div class="qr" style="width:30mm;border-color:rgba(16,42,67,.35);color:var(--navy);background:var(--neutral);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--navy);"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Location QR
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Google Business</span><span class="dotline"></span><span class="pnum">10</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 11 — LINKEDIN ============ -->
+<section class="page" id="p11">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">लिंक्डइन</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Our Professional Network<br>on LinkedIn.</h2>
+
+    <div class="grid-2" style="margin-top:6mm;">
+      <div class="screenshot"><div class="bar"><span></span><span></span><span></span></div><div class="body" style="min-height:50mm;">[ LINKEDIN COMPANY PROFILE SCREENSHOT ]</div></div>
+      <div class="screenshot"><div class="bar"><span></span><span></span><span></span></div><div class="body" style="min-height:50mm;">[ COMPANY COVER SCREENSHOT ]</div></div>
+    </div>
+    <div class="screenshot" style="margin-top:4mm;">
+      <div class="body" style="min-height:40mm;">[ RECENT UPDATE / POST SCREENSHOT ]</div>
+    </div>
+
+    <p class="sub" style="margin-top:6mm;font-size:10pt;">Follow our professional updates, industry insights and company milestones on LinkedIn.</p>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6mm;gap:6mm;">
+      <div>
+        <div style="font-family:var(--font-en);font-weight:700;font-size:14pt;color:var(--navy);">[LINKEDIN URL TO BE ADDED]</div>
+        <a class="cta navy" href="#" style="margin-top:4mm;">Connect With Us on LinkedIn</a>
+      </div>
+      <div class="qr" style="width:30mm;border-color:rgba(16,42,67,.35);color:var(--navy);background:var(--neutral);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--navy);"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4"/></svg>
+        LinkedIn QR
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>LinkedIn</span><span class="dotline"></span><span class="pnum">11</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 12 — YOUTUBE ============ -->
+<section class="page blush" id="p12">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">यूट्यूब</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Explore Our World<br>on YouTube.</h2>
+
+    <div class="screenshot" style="margin-top:6mm;">
+      <div class="body" style="min-height:50mm;">[ INSERT YOUTUBE CHANNEL SCREENSHOT ]</div>
+    </div>
+
+    <div class="grid-3" style="margin-top:4mm;">
+      <div class="screenshot"><div class="body" style="min-height:40mm;">[ VIDEO 1 ]</div></div>
+      <div class="screenshot"><div class="body" style="min-height:40mm;">[ VIDEO 2 ]</div></div>
+      <div class="screenshot"><div class="body" style="min-height:40mm;">[ VIDEO 3 ]</div></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7mm;gap:6mm;">
+      <div>
+        <div style="font-family:var(--font-en);font-weight:700;font-size:14pt;color:var(--navy);">[CHANNEL URL TO BE ADDED]</div>
+        <a class="cta navy" href="#" style="margin-top:4mm;">Subscribe to Our Channel</a>
+      </div>
+      <div class="qr" style="width:30mm;border-color:rgba(16,42,67,.35);color:var(--navy);background:var(--white);">
+        <svg viewBox="0 0 24 24" style="stroke:var(--navy);"><path d="M22 8.6a3 3 0 0 0-2.1-2.1C18 6 12 6 12 6s-6 0-7.9.5A3 3 0 0 0 2 8.6 31 31 0 0 0 1.5 12 31 31 0 0 0 2 15.4a3 3 0 0 0 2.1 2.1C6 18 12 18 12 18s6 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.5 12 31 31 0 0 0 22 8.6z"/><path d="M10 15l5-3-5-3z"/></svg>
+        YouTube QR
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>YouTube</span><span class="dotline"></span><span class="pnum">12</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 13 — WHATSAPP ============ -->
+<section class="page" id="p13">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">व्हाट्सएप</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Stay Connected<br>Through WhatsApp.</h2>
+
+    <div class="grid-2" style="margin-top:6mm;">
+      <div class="screenshot">
+        <div class="bar"><span></span><span></span><span></span></div>
+        <div class="body" style="min-height:70mm;">[ WHATSAPP BUSINESS PROFILE SCREENSHOT ]</div>
+      </div>
+      <div>
+        <div class="card">
+          <h4>Chat With Our Team</h4>
+          <p>Our WhatsApp Business line is for enquiries, site visit scheduling and customer support.</p>
+          <p style="margin-top:3mm;"><strong style="color:var(--navy);">Contact number:</strong> [TO BE ADDED]</p>
+          <p style="margin-top:2mm;"><strong style="color:var(--navy);">Support hours:</strong> [TO BE ADDED]</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:5mm;margin-top:5mm;">
+          <a class="cta navy" href="#">Chat With Our Team</a>
+          <div class="qr" style="width:28mm;border-color:rgba(16,42,67,.35);color:var(--navy);background:var(--neutral);">
+            <svg viewBox="0 0 24 24" style="stroke:var(--navy);"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.6L3 21l1.9-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            Chat QR
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>WhatsApp</span><span class="dotline"></span><span class="pnum">13</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 14 — INDIA PRESENCE ============ -->
+<section class="page" id="p14">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">भारत में हमारी उपस्थिति</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Our Presence Across India.</h2>
+    <p class="sub">Confirmed offices, business markets and network presence — presented honestly.</p>
+
+    <div class="india-map" style="margin-top:6mm;">
+      <div class="ph">[ INDIA MAP — REPLACE WITH VECTOR MAP ]</div>
+      <div class="city-pin main" style="top:44%;left:32%;">
+        <span class="dot"></span>Jaipur
+        <small style="font-weight:400;font-size:7pt;opacity:.75;">Head Office</small>
+      </div>
+      <div class="city-pin" style="top:58%;left:26%;"><span class="dot"></span>Mumbai</div>
+      <div class="city-pin" style="top:52%;left:42%;"><span class="dot"></span>Indore</div>
+      <div class="city-pin" style="top:76%;left:44%;"><span class="dot"></span>Bengaluru</div>
+      <div class="city-pin" style="bottom:8%;right:8%;font-size:7.5pt;opacity:.85;">
+        <span class="dot" style="background:#fff;"></span>And Many More
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:5mm;">
+      <div class="card blush">
+        <h4>Confirmed Offices</h4>
+        <p>Jaipur – Rajasthan</p>
+      </div>
+      <div class="card">
+        <h4>Business Markets / Network</h4>
+        <p>Mumbai – Maharashtra · Indore – Madhya Pradesh · Bengaluru – Karnataka · and more.</p>
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Pan-India Presence</span><span class="dotline"></span><span class="pnum">14</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 15 — PROJECT SHOWCASE ============ -->
+<section class="page" id="p15">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">हमारी परियोजनाएँ</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Discover Our Project Portfolio.</h2>
+
+    <div class="card navy" style="margin-top:5mm;padding:5mm;display:grid;grid-template-columns:1.2fr 1fr;gap:5mm;align-items:center;">
+      <div>
+        <div style="font-family:var(--font-en);font-weight:700;font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);">Featured Project</div>
+        <h4 style="font-size:15pt;margin-top:2mm;">Green Hill City</h4>
+        <p>Presented in detail on the following pages.</p>
+      </div>
+      <div class="ph dark" style="min-height:30mm;">[ GREEN HILL CITY PHOTO ]</div>
+    </div>
+
+    <div class="grid-4" style="margin-top:5mm;gap:4mm;">
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:30mm;">[ JOYMAX PHOTO ]</div>
+        <div style="padding:3.5mm;">
+          <h4 style="font-size:10.5pt;">Joymax</h4>
+          <p style="font-size:8.6pt;">[Location] · [Category]</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:30mm;">[ GREEN ACRE PHOTO ]</div>
+        <div style="padding:3.5mm;">
+          <h4 style="font-size:10.5pt;">Green Acre</h4>
+          <p style="font-size:8.6pt;">[Location] · [Category]</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:30mm;">[ NEELGIRI PHOTO ]</div>
+        <div style="padding:3.5mm;">
+          <h4 style="font-size:10.5pt;">Neelgiri</h4>
+          <p style="font-size:8.6pt;">[Location] · [Category]</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:30mm;">[ R RESIDENCY PHOTO ]</div>
+        <div style="padding:3.5mm;">
+          <h4 style="font-size:10.5pt;">R Residency</h4>
+          <p style="font-size:8.6pt;">[Location] · [Category]</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:30mm;">[ FARMPLOTS PHOTO ]</div>
+        <div style="padding:3.5mm;">
+          <h4 style="font-size:10.5pt;">Farmplots</h4>
+          <p style="font-size:8.6pt;">[Location] · [Category]</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:30mm;">[ ENCLAVE PHOTO ]</div>
+        <div style="padding:3.5mm;">
+          <h4 style="font-size:10.5pt;">Enclave</h4>
+          <p style="font-size:8.6pt;">[Location] · [Category]</p>
+        </div>
+      </article>
+      <article class="card" style="padding:0;overflow:hidden;">
+        <div class="ph img" style="border:none;border-radius:0;min-height:30mm;">[ GREEN HILL CITY PHOTO ]</div>
+        <div style="padding:3.5mm;">
+          <h4 style="font-size:10.5pt;">Green Hill City</h4>
+          <p style="font-size:8.6pt;">Featured — see next pages</p>
+        </div>
+      </article>
+      <article class="card blush" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:4mm;">
+        <div>
+          <div style="font-family:var(--font-en);font-weight:700;font-size:12pt;color:var(--navy);">More</div>
+          <p style="font-size:8.6pt;margin-top:2mm;">[TO BE ADDED]</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="footer-strip"><span>Project Portfolio</span><span class="dotline"></span><span class="pnum">15</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 16 — GREEN HILL CITY INTRO ============ -->
+<section class="page dark" id="p16">
+  <div class="jaali br"></div>
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">ग्रीन हिल सिटी</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Introducing Green Hill City.</h2>
+
+    <div class="hero" style="margin-top:5mm;min-height:105mm;">
+      <div class="ph">[ GREEN HILL CITY HERO PHOTO ]</div>
+      <div class="overlay"></div>
+      <div style="position:absolute;left:7mm;right:7mm;bottom:7mm;z-index:3;">
+        <span class="pill">Featured Project</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:6mm;gap:5mm;">
+      <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff;">
+        <h4 style="color:#fff;">Project Overview</h4>
+        <p style="color:rgba(255,255,255,.85);">[Short project introduction to be added]</p>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff;">
+        <h4 style="color:#fff;">Key Details</h4>
+        <p style="color:rgba(255,255,255,.85);">
+          <strong style="color:var(--gold);">Location:</strong> [TO BE ADDED]<br>
+          <strong style="color:var(--gold);">Category:</strong> [TO BE ADDED]<br>
+          <strong style="color:var(--gold);">Total Area:</strong> [TO BE ADDED]<br>
+          <strong style="color:var(--gold);">Plot Sizes:</strong> [TO BE ADDED]<br>
+          <strong style="color:var(--gold);">Status:</strong> [TO BE ADDED]
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Green Hill City</span><span class="dotline"></span><span class="pnum">16</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 17 — GREEN HILL CITY DETAILS ============ -->
+<section class="page" id="p17">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">लोकेशन और परियोजना की विशेषताएँ</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Explore the Details of Green Hill City.</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm;">
+      <div>
+        <div class="screenshot"><div class="body" style="min-height:50mm;">[ PROJECT LOCATION MAP ]</div></div>
+        <div class="screenshot" style="margin-top:4mm;"><div class="body" style="min-height:50mm;">[ SITE LAYOUT / MASTER PLAN ]</div></div>
+        <div class="screenshot" style="margin-top:4mm;"><div class="body" style="min-height:40mm;">[ PROJECT PHOTO ]</div></div>
+      </div>
+      <div>
+        <div class="card">
+          <h4>01. Connectivity</h4>
+          <p>[TO BE ADDED]</p>
+        </div>
+        <div class="card" style="margin-top:4mm;">
+          <h4>02. Nearby Landmarks & Verified Distances</h4>
+          <p>[TO BE ADDED]</p>
+        </div>
+        <div class="card" style="margin-top:4mm;">
+          <h4>03. Infrastructure & Features</h4>
+          <p>[TO BE ADDED]</p>
+        </div>
+        <div class="card blush" style="margin-top:4mm;">
+          <h4>04. Approval & Registration</h4>
+          <p>[TO BE VERIFIED AND ADDED]</p>
+        </div>
+        <div class="card navy" style="margin-top:4mm;">
+          <h4>05. Customer Enquiry</h4>
+          <p>To learn more about Green Hill City, please contact our team.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Green Hill City — Details</span><span class="dotline"></span><span class="pnum">17</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 18 — EVENTS ============ -->
+<section class="page blush" id="p18">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">हमारे कार्यक्रम</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">Bringing People and<br>Opportunities Together.</h2>
+
+    <div class="ph img xl" style="margin-top:5mm;">[ LARGE EVENT PHOTO ]</div>
+
+    <div class="event-grid" style="margin-top:4mm;">
+      <div class="ph img" style="min-height:32mm;">[ EVENT PHOTO 1 ]</div>
+      <div class="ph img" style="min-height:32mm;">[ EVENT PHOTO 2 ]</div>
+      <div class="ph img" style="min-height:32mm;">[ EVENT PHOTO 3 ]</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:5mm;">
+      <div class="card">
+        <h4>Event Types</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:2mm;margin-top:2mm;">
+          <li style="font-size:9.6pt;">• Investor Meets</li>
+          <li style="font-size:9.6pt;">• Project Presentation Events</li>
+          <li style="font-size:9.6pt;">• Customer Engagement Events</li>
+          <li style="font-size:9.6pt;">• Business Networking Events</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Event Info</h4>
+        <p><strong style="color:var(--navy);">Hosts & Speakers:</strong> [TO BE ADDED]</p>
+        <p style="margin-top:2mm;"><strong style="color:var(--navy);">Event names & dates:</strong> [TO BE ADDED]</p>
+        <p style="margin-top:2mm;font-size:9pt;color:var(--slate);">Details will be published once confirmed.</p>
+      </div>
+    </div>
+
+    <div class="footer-strip"><span>Events & Investor Meets</span><span class="dotline"></span><span class="pnum">18</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 19 — TEAM & WORKPLACE ============ -->
+<section class="page" id="p19">
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">हमारी टीम</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+    <div class="archline"></div>
+    <h2 class="h-en">The People Who Make It Happen.</h2>
+
+    <div class="grid-4" style="margin-top:5mm;gap:4mm;">
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Management</small></div></div>
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Management</small></div></div>
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Sales & Marketing</small></div></div>
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Sales & Marketing</small></div></div>
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Customer Relations</small></div></div>
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Operations</small></div></div>
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Office Staff</small></div></div>
+      <div class="team-card"><div class="ph">[ PHOTO ]</div><div class="tb"><h6>[Name]</h6><small>Office Staff</small></div></div>
+    </div>
+
+    <div class="grid-4" style="margin-top:5mm;gap:4mm;">
+      <div class="ph img" style="min-height:30mm;">[ OFFICE INTERIOR ]</div>
+      <div class="ph img" style="min-height:30mm;">[ RECEPTION ]</div>
+      <div class="ph img" style="min-height:30mm;">[ MEETING ROOM ]</div>
+      <div class="ph img" style="min-height:30mm;">[ TEAM GROUP PHOTO ]</div>
+    </div>
+
+    <div class="footer-strip"><span>Our Team</span><span class="dotline"></span><span class="pnum">19</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 20 — CONTACT & BACK COVER ============ -->
+<section class="page dark" id="p20">
+  <div class="jaali tr"></div>
+  <div class="jaali br"></div>
+  <div class="pad">
+    <div class="page-head">
+      <div class="hi-tag">आइए, एक नए सफर की शुरुआत करें।</div>
+      <div class="mini-brand">Siddhiananta Group</div>
+    </div>
+
+    <div class="archline"></div>
+    <h2 class="h-en">Let's Connect.</h2>
+    <p class="sub">We're happy to answer your questions, arrange a site visit and help you explore the right opportunity.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="k">Phone</div><div class="v">[TO BE ADDED]</div></div></div>
+        <div class="contact-item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.6L3 21l1.9-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg></div><div><div class="k">WhatsApp</div><div class="v">[TO BE ADDED]</div></div></div>
+        <div class="contact-item"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg></div><div><div class="k">Email</div><div class="v">[TO BE ADDED]</div></div></div>
+        <div class="contact-item"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><div><div class="k">Website</div><div class="v">[TO BE ADDED]</div></div></div>
+        <div class="contact-item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><div class="k">Office Address</div><div class="v">[ADDRESS — JAIPUR]</div></div></div>
+      </div>
+      <div>
+        <div style="display:flex;flex-direction:column;gap:4mm;">
+          <a class="cta" href="#">Book a Free Site Visit</a>
+          <a class="cta ghost" href="#">Call Now</a>
+        </div>
+        <div class="qr-row" style="margin-top:6mm;">
+          <div class="qr"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maps QR</div>
+          <div class="qr"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/></svg>Website QR</div>
+        </div>
+        <div style="margin-top:6mm;text-align:center;">
+          <div class="logo-lockup sm" style="justify-content:center;">
+            <img src="logo.png" alt="Siddhiananta Group logo"
+              onerror="this.style.display='none';this.parentNode.innerHTML='<div style=&quot;font-family:Montserrat;font-weight:700;color:#fff;font-size:14pt;letter-spacing:.05em&quot;>SIDDHI<span style=&quot;color:#D69345&quot;>A</span>NANTA<span style=&quot;display:block;font-size:7pt;letter-spacing:.35em;color:#D69345&quot;>GROUP</span></div>';">
+          </div>
+          <div style="font-family:var(--font-en);font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:2mm;">RERA No. RAJ/A/2025/13871</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:8mm;">
+      <p style="font-family:var(--font-en);font-weight:600;font-size:9.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);">
+        Building Trust. Creating Opportunities. Securing Futures.
+      </p>
+    </div>
+
+    <div class="disclaimer">
+      All photographs, screenshots, illustrations, maps and project visuals are for representation purposes unless otherwise identified. Property details, dimensions, prices, availability, approvals and other terms are subject to verification and applicable documentation. Prospective buyers should independently verify ownership, title, land use, permissions and other legal matters before entering into a transaction. This brochure is for general informational purposes and does not guarantee investment returns or constitute legal advice.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const pages = document.querySelectorAll('.page');
+const dots = document.querySelectorAll('.pagenav a');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      dots.forEach(d => {
+        d.style.background = d.getAttribute('href') === '#' + id
+          ? 'var(--gold)' : 'rgba(16,42,67,.22)';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+pages.forEach(p => io.observe(p));
+</script>
+</body>
+</html>
